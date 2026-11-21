@@ -38,6 +38,8 @@ what a hell
 
 I'm using nvim as a code editor, mainly for latex and markdown.
 
+text
+
 ### general
 
 ### latex
