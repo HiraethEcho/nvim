@@ -1,6 +1,29 @@
 -- vim.o.background = "light"
 vim.cmd.colorscheme("paper")
 return {
+  {
+    "bytebeast/kissaten.nvim",
+    -- enabled = false,
+    opts = {
+      transparent = true, -- true: don't paint the background (terminal blur, tmux)
+      dim_inactive = true, -- true or 0..1: darken windows you're not working in
+      -- Let comments fade behind the code:
+      --   false                 off (comments at ~4.5:1 contrast)
+      --   true or 0.5           gently faded (~3:1)
+      --   { fade = 0.7 }        clearly faded (~2.5:1); 0 = off, 1 = faintest (1.6:1)
+      --   { fade = 0.7, docstrings = false }  fade comments, keep docstrings
+      subtle_comments = true,
+      -- UI accent for titles, matches, normal mode, selected tab:
+      -- "blue" | "lavender" | "purple" | "pink" | "red" | "maroon" | "orange"
+      -- | "yellow" | "green" | "teal" | "cyan" | "sky"
+      -- (a statusline mode that shares the accent's color switches to blue)
+      accent = "blue",
+      -- JetBrains-style: every local variable and parameter gets its own color
+      -- (needs an LSP with semantic tokens; 6 colorblind-safe colors with colorblind)
+      rainbow_variables = true,
+      lualine_bold = true, -- true: bold mode section in the statusline
+    },
+  },
   { -- "zitrocode/carvion.nvim",
     "zitrocode/carvion.nvim",
     opts = {

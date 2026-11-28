@@ -8,14 +8,8 @@ return {
     dependencies = {
       "nvim-tree/nvim-web-devicons",
       -- "meuter/lualine-so-fancy.nvim",
-      -- "Rics-Dev/flow",
     },
-    -- event = "BufRead",
-    -- event = "VeryLazy",
     config = function()
-      --[[ local function session_name()
-        return require('possession.session').get_session_name() or ''
-      end ]]
       local function cwd_fancy()
         local result = vim.fn.getcwd()
         local home = os.getenv("HOME")

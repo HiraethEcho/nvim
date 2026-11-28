@@ -5,6 +5,23 @@ return {
     version = "*",
     event = "InsertEnter",
   },
+  {
+    "Fau818/fade.nvim",
+    event = { "LspAttach", "InsertEnter" }, -- `unused` needs a server, `ghost` needs insert mode
+    opts = {
+      unused = {
+        enabled = true,
+        alpha = 0.75, -- share of the original color kept; lower fades further
+        min_contrast = 3.0, -- below this WCAG ratio, a group keeps its own color instead of fading
+        priority = 200, -- must outrank treesitter (100), semantic tokens (128), diagnostics (150)
+        hide = { underline = true, virtual_text = true, signs = true }, -- handlers to skip
+        exclude = {}, -- filetypes to leave alone, e.g. { markdown = true }
+      },
+    },
+    dependencies = {
+      { "saghen/blink.cmp", optional = true },
+    },
+  },
   { -- "kylechui/nvim-surround",
     "kylechui/nvim-surround",
     version = "*", -- Use for stability; omit to use `main` branch for the latest features
