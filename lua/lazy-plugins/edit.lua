@@ -113,7 +113,7 @@ return {
   { -- "smartding/fcitx.nvim",
     "smartding/fcitx.nvim",
     -- lazy = false,
-    ft = { "markdown", "md", "latex", "typst" },
+    ft = { "markdown", "md", "latex", "typst", "tex" },
     cmd = "Fcitx",
     config = function()
       vim.api.nvim_create_user_command("Fcitx", require("fcitx").setup, {})
