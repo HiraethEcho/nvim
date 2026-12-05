@@ -84,7 +84,7 @@ return {
         {
           name = "minimap",
           enable_cmd = "ScrollMinimapToggle",
-          disable_cmd = "ScrollMiniMapToggle",
+          disable_cmd = "ScrollMinimapToggle",
           state = false, -- Initially enabled
         },
         {
@@ -102,7 +102,7 @@ return {
         {
           name = "color",
           enable_cmd = "ColorizerAttachToBuffer",
-          disable_cmd = "ColorizerAttachToBuffer",
+          disable_cmd = "ColorizerDetachFromBuffer",
           state = false, -- Initially enabled
         },
         {

@@ -22,7 +22,7 @@ return {
           args = { "-w", "--config", vim.fn.expand("~") .. "/.config/cbfmt.toml", "$FILENAME" },
         },
         ["tex-fmt"] = {
-          args = { "--nowrap" }, -- 不自动换行
+          prepend_args = { "--nowrap" }, -- 不自动换行
         },
       },
       formatters_by_ft = {
@@ -42,7 +42,6 @@ return {
         json = { "biome" },
         html = { "biome" },
         css = { "biome" },
-        ["*"] = { "prettier" },
       },
     },
   },

@@ -67,8 +67,8 @@ return {
       -- "neovim/nvim-lspconfig",
     },
     -- opts = { lsp = { auto_attach = true } },
-    config = function()
-      local navbuddy = require("nvim-navbuddy")
+    config = function(plugin)
+      local navbuddy = require("util.navbuddy")(plugin.dir)
       local actions = require("nvim-navbuddy.actions")
       navbuddy.setup({
         window = {

@@ -1,0 +1,26 @@
+--- a/lua/nvim-navbuddy/init.lua
++++ b/lua/nvim-navbuddy/init.lua
+@@ -219 +218,0 @@
+-					navbuddy_attached_clients[for_buf] = { attached_lsp }
+@@ -301,2 +300,2 @@
+-	for i, c in ipairs(navbuddy_attached_clients[bufnr]) do
+-		if c.is_stopped then
++	for i = #navbuddy_attached_clients[bufnr], 1, -1 do
++		if navbuddy_attached_clients[bufnr][i]:is_stopped() then
+@@ -323 +322 @@
+-		callback = function()
++		callback = function(ev)
+@@ -326 +325 @@
+-					if c.id == client.id then
++					if c.id == ev.data.client_id then
+@@ -407 +406 @@
+-				if args.data == nil and args.data.client_id == nil then
++				if args.data == nil or args.data.client_id == nil then
+@@ -411 +410 @@
+-				if not client.server_capabilities.documentSymbolProvider then
++				if not client or not client.server_capabilities.documentSymbolProvider then
+@@ -426,3 +425 @@
+-			local buffers_of_client = vim.lsp.get_buffers_by_client_id(client.id)
+-
+-			for _, buffer_number in ipairs(buffers_of_client) do
++			for buffer_number in pairs(client.attached_buffers) do
