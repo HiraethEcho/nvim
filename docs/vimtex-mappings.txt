@@ -1,10 +1,4 @@
-nmap <localleader>m <Plug>(vimtex-env-toggle-math)
-" nmap <localleader>b <plug>(vimtex-delim-add-modifier)
-nmap <localleader>e <plug>(vimtex-toc-toggle)
-nmap <localleader>v <plug>(vimtex-view)
-nmap <localleader>i <plug>(vimtex-imaps-list)
-nmap <localleader>a <plug>(vimtex-context-menu)
-nmap <localleader>s <plug>(vimtex-env-toggle-star)
+VimTeX mapping notes. Personal mappings live in after/ftplugin/tex.lua.
    " tss              |<plug>(vimtex-env-toggle-star)|                `n`
    " tsd              |<plug>(vimtex-delim-toggle-modifier)|          `nx`
 

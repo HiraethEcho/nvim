@@ -1,5 +1,3 @@
--- vim.o.background = "light"
-vim.cmd.colorscheme("paper")
 return {
   {
     "bytebeast/kissaten.nvim",

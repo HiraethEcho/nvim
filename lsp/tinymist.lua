@@ -1,6 +1,8 @@
+---@param client vim.lsp.Client
+---@param bufnr integer
 ---@param command_name string
 ---@return fun():nil run_tinymist_command, string cmd_name, string cmd_desc
-local function create_tinymist_command(command_name)
+local function create_tinymist_command(client, bufnr, command_name)
   local export_type = command_name:match("tinymist%.export(%w+)")
   local info_type = command_name:match("tinymist%.(%w+)")
   if info_type and info_type:match("^get") then
@@ -10,9 +12,7 @@ local function create_tinymist_command(command_name)
   ---Execute the Tinymist command, supporting both 0.10 and 0.11 exec methods
   ---@return nil
   local function run_tinymist_command()
-    local bufnr = vim.api.nvim_get_current_buf()
-    local client = vim.lsp.get_clients({ name = "tinymist", buffer = bufnr })[1]
-    if not client then
+    if not vim.lsp.buf_is_attached(bufnr, client.id) then
       return vim.notify("No Tinymist client attached to the current buffer", vim.log.levels.ERROR)
     end
     local arguments = { vim.api.nvim_buf_get_name(bufnr) }
@@ -58,7 +58,7 @@ return {
   filetypes = { "typst" },
   root_markers = { ".git" },
   single_file_support = true,
-  on_attach = function(_)
+  on_attach = function(client, bufnr)
     for _, command in ipairs({
       "tinymist.exportSvg",
       "tinymist.exportPng",
@@ -73,8 +73,8 @@ return {
       "tinymist.getWorkspaceLabels",
       "tinymist.getDocumentMetrics",
     }) do
-      local cmd_func, cmd_name, cmd_desc = create_tinymist_command(command)
-      vim.api.nvim_create_user_command(cmd_name, cmd_func, { nargs = 0, desc = cmd_desc })
+      local cmd_func, cmd_name, cmd_desc = create_tinymist_command(client, bufnr, command)
+      vim.api.nvim_buf_create_user_command(bufnr, cmd_name, cmd_func, { nargs = 0, desc = cmd_desc })
     end
   end,
 }

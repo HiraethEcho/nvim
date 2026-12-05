@@ -106,16 +106,10 @@ return {
           state = false, -- Initially enabled
         },
         {
-          name = "LSP",
-          enable_cmd = ":Lspstart<CR>",
-          disable_cmd = ":Lspstop<CR>",
-          state = true,
-        },
-        {
           name = "Diagnostics",
-          enable_cmd = "lua vim.diagnostic.enable()",
-          disable_cmd = "lua vim.diagnostic.disable()",
-          state = true,
+          enable_cmd = "lua vim.diagnostic.enable(true)",
+          disable_cmd = "lua vim.diagnostic.enable(false)",
+          state = false,
         },
         {
           name = "readonly",
@@ -124,6 +118,21 @@ return {
         },
       },
     },
+    config = function(_, opts)
+      local switch = require("lightswitch")
+      switch.setup(opts)
+      local show = switch.show
+      switch.show = function(...)
+        -- Other mappings can change diagnostics while the menu is closed.
+        for _, toggle in ipairs(switch.toggles) do
+          if toggle.name == "Diagnostics" then
+            toggle.state = vim.diagnostic.is_enabled()
+            break
+          end
+        end
+        return show(...)
+      end
+    end,
   },
   { "nvzone/showkeys", cmd = "ShowkeysToggle" },
   -- disable

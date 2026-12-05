@@ -1,4 +1,3 @@
-vim.o.sessionoptions = "buffers,curdir,help,tabpages,terminal,localoptions,folds"
 return {
   { -- "echasnovski/mini.starter",
     "echasnovski/mini.starter",

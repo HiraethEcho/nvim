@@ -14,7 +14,7 @@ return {
   { -- "nvim-treesitter/nvim-treesitter-context",
     "nvim-treesitter/nvim-treesitter-context",
     -- enabled = false,
-    cmd = "TSContext enable",
+    cmd = "TSContext",
     keys = {
       { "<leader>ut", "<cmd>TSContext toggle<cr>", desc = "toggle treesitter context" },
     },

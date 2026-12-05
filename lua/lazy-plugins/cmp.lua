@@ -22,7 +22,7 @@ return {
         -- default = { "snippets", "lsp", "path", "buffer", "copilot", "minuet" },
         providers = {
           snippets = { score_offset = 200 },
-          buffer = { score_offset = 100, opts = { get_bufnrs = vim.api.nvim_list_bufs } },
+          buffer = { score_offset = 100 },
           copilot = { score_offset = 150, name = "copilot", module = "blink-copilot", async = true },
           minuet = { score_offset = 170, name = "minuet", module = "minuet.blink", async = true, timeout_ms = 3000 },
         },
@@ -204,8 +204,8 @@ return {
       })
       -- require("luasnip.loaders.from_lua").load()
       -- require("luasnip.loaders.from_snipmate").load()
-      require("luasnip.loaders.from_lua").load({ paths = vim.fn.stdpath("config") .. "/LuaSnip/" })
-      require("luasnip.loaders.from_snipmate").load({ paths = vim.fn.stdpath("config") .. "/snipmate/" })
+      require("luasnip.loaders.from_lua").lazy_load({ paths = vim.fn.stdpath("config") .. "/LuaSnip/" })
+      require("luasnip.loaders.from_snipmate").lazy_load({ paths = vim.fn.stdpath("config") .. "/snipmate/" })
       --[[ local auto_expand = require("luasnip").expand_auto
       require("luasnip").expand_auto = function(...)
         vim.o.undolevels = vim.o.undolevels

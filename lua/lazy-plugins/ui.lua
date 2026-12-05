@@ -1,4 +1,3 @@
-vim.g.loaded_matchparen = 1 -- "utilyre/sentiment.nvim",
 return {
   { -- "j-hui/fidget.nvim",
     "j-hui/fidget.nvim",

@@ -15,7 +15,7 @@ vim.opt.rtp:prepend(lazypath)
 local opts = {
   defaults = { lazy = true },
   -- checker = { enabled = true },
-  profiling = { loader = true, require = true },
+  profiling = vim.env.PROF == "1" and { loader = true, require = true } or nil,
   performance = {
     rtp = {
       disabled_plugins = {

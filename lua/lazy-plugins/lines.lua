@@ -1,4 +1,4 @@
-return {
+local plugins = {
   -- top and bottom
   { -- lualine
     "nvim-lualine/lualine.nvim",
@@ -495,3 +495,5 @@ return {
     end,
   },
 }
+
+return plugins

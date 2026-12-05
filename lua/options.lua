@@ -1,5 +1,8 @@
-
 local opt = vim.opt
+
+vim.g.loaded_matchparen = 1 -- sentiment.nvim handles matching pairs
+opt.sessionoptions = "buffers,curdir,help,tabpages,terminal,localoptions,folds"
+
 -- edit
 opt.clipboard = "unnamedplus" -- Sync with system clipboard
 -- vim.o.timeout = true --default on
