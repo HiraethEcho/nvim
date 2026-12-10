@@ -36,7 +36,8 @@ local snip = {
     ---
     title: <title>
     summary: <summary>
-    date: <date><tag><category><topic><series><genre><status><draft>
+    date:
+    created: <date><tag><category><topic><series><genre><status><draft>
     ---
 
     # <head>

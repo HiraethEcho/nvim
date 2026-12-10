@@ -61,25 +61,18 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 -- Automatically save session to Neovim's state directory
 vim.api.nvim_create_autocmd("VimLeavePre", {
   callback = function()
-    --[[ if vim.fn.exists(":Neotree") == 2 then
-      vim.cmd("Neotree close")
-    end ]]
     if vim.v.this_session == "" then
       local buf = vim.api.nvim_get_current_buf()
       local file = vim.api.nvim_buf_get_name(buf)
       if vim.bo[buf].buftype ~= "" or file == "" then
         return
       end
-      local root = vim.fs.root(buf, ".git") or vim.fs.dirname(file)
-      root = vim.uv.fs_realpath(root) or root
       local dir = vim.fn.stdpath("state") .. "/sessions"
       vim.fn.mkdir(dir, "p")
-      local label = vim.fs.basename(root):gsub("[^%w_.-]", "_")
-      local name = ("auto-%s-%s.vim"):format(label, vim.fn.sha256(root):sub(1, 16))
-      vim.cmd("mksession! " .. vim.fn.fnameescape(dir .. "/" .. name))
+      vim.cmd("mksession! " .. vim.fn.fnameescape(dir .. "/tmp"))
     end
   end,
-  desc = "Save a project snapshot when no explicit session is active",
+  desc = "Update the tmp session when no explicit session is active",
 })
 -- go to last loc when opening a buffer
 vim.api.nvim_create_autocmd("BufReadPost", {
